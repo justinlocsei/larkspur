@@ -29,7 +29,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.2.0] (2026-11-02)
 
-## Features
+### Features
 
 - Support silent operational errors ([#36])
 
