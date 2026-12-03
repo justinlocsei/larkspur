@@ -54,6 +54,7 @@
   - [Public Types](#public-types)
   - [Typed Helpers](#typed-helpers)
   - [Dynamic CLIs](#dynamic-clis)
+- [Testing](#testing)
 - [Why the Name?](#why-the-name)
 <!-- </toc> -->
 
@@ -1036,6 +1037,37 @@ function buildEnvironmentCommands(): CommandTree {
 
 // Run the valid command tree
 await run(buildEnvironmentCommands());
+```
+
+## Testing
+
+Larkspur provides a `testCommand` helper that you can use for testing the individual commands in your CLI.  It captures output from Larkspur itself and any `console` methods used by your command and returns the resulting `stdout`, `stderr`, and an optional `error`.  Because it temporarily overrides global `console` methods, tests using `testCommand` must not be run in parallel, to avoid interleaved output with other commands or the test runner itself.
+
+Here's an example of how you could use `testCommand` to make assertions about the behavior of your CLI's commands:
+
+```ts
+import assert from 'node:assert';
+import C, { testCommand } from 'larkspur';
+
+const showString = C(
+  'Show a string',
+  { value: C.flag('string', 'A string', { required: true }) },
+  function(flags) {
+    console.log(flags.value);
+  }
+);
+
+const success = await testCommand(showString, ['--value', 'test']);
+
+assert(success.error === undefined);
+assert(success.stdout.includes('test'));
+assert(success.stderr === '');
+
+const failure = await testCommand(showString);
+
+assert(failure.error !== undefined);
+assert(failure.stderr.includes('value'));
+assert(failure.stdout.includes('Usage'));
 ```
 
 ## Why the Name?
