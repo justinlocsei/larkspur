@@ -20,7 +20,7 @@ export type LogLevel = 'error' | 'info';
 /**
  * Logging handlers for a CLI
  */
-type LoggingHandlers = Record<LogLevel, Logger>;
+export type LoggingHandlers = Record<LogLevel, Logger>;
 
 /**
  * A provider for a CLI's entry point
