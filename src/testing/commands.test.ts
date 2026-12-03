@@ -21,6 +21,22 @@ describe('testCommand', () => {
     assert.equal(result.stderr, '@warning\n');
   });
 
+  it('does not enable explore or completions built-in commands', async () => {
+    const group = C.group(description, {
+      work: C(description, handler)
+    });
+
+    const explore = await testCommand(group, ['explore']);
+
+    assert.isDefined(explore.error);
+    assert.include(explore.error?.message, 'Unknown command');
+
+    const completions = await testCommand(group, ['completions']);
+
+    assert.isDefined(completions.error);
+    assert.include(completions.error?.message, 'Unknown command');
+  });
+
   it('passes arguments to a command group', async () => {
     let executed = false;
 
