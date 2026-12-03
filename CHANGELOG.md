@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] (2026-12-03)
+
+### Features
+
+- Support author-side command testing ([#45])
+
+### Development
+
+- Upgrade dependencies (2026-12-03) ([#46])
+
 ## [1.0.0] (2026-11-25)
 
 ### Development
@@ -19,7 +29,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.2.0] (2026-11-02)
 
-## Features
+### Features
 
 - Support silent operational errors ([#36])
 
@@ -93,6 +103,7 @@ All notable changes to this project will be documented in this file.
 
 <!-- Versions -->
 
+[1.1.0]: https://github.com/justinlocsei/larkspur/compare/v1.0.0..v1.1.0
 [1.0.0]: https://github.com/justinlocsei/larkspur/compare/v0.2.1..v1.0.0
 [0.2.1]: https://github.com/justinlocsei/larkspur/compare/v0.2.0..v0.2.1
 [0.2.0]: https://github.com/justinlocsei/larkspur/compare/v0.1.0..v0.2.0
@@ -140,3 +151,5 @@ All notable changes to this project will be documented in this file.
 [#41]: https://github.com/justinlocsei/larkspur/pull/41
 [#42]: https://github.com/justinlocsei/larkspur/pull/42
 [#43]: https://github.com/justinlocsei/larkspur/pull/43
+[#45]: https://github.com/justinlocsei/larkspur/pull/45
+[#46]: https://github.com/justinlocsei/larkspur/pull/46
