@@ -39,6 +39,20 @@ describe('testCommand', () => {
     assert.isEmpty(result.stdout);
   });
 
+  it('captures validation output', async () => {
+    const result = await testCommand(
+      C(
+        description,
+        { testing: C.flag('string', 'A value', { required: true }) },
+        handler
+      )
+    );
+
+    assert.isDefined(result.error);
+    assert.include(result.stderr, 'testing');
+    assert.include(result.stdout, 'Usage');
+  });
+
   it('captures help before a command parsing error', async () => {
     const result = await testCommand(
       C(description, handler),
