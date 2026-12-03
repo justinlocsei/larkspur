@@ -20,7 +20,7 @@ export type LogLevel = 'error' | 'info';
 /**
  * Logging handlers for a CLI
  */
-type LoggingHandlers = Record<LogLevel, Logger>;
+export type LoggingHandlers = Record<LogLevel, Logger>;
 
 /**
  * A provider for a CLI's entry point
@@ -67,6 +67,7 @@ export async function run(
   const {
     completions,
     description,
+    explore,
     help,
     name = inferName(args),
     version
@@ -74,7 +75,7 @@ export async function run(
 
   const context = createContext(
     { description, name, version },
-    { completions, help }
+    { completions, explore, help }
   );
 
   const response = await runCLI({
