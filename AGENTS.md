@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript CLI library: nested commands, long-flag-only parsing, help, shell completions, and command discovery. Library source is `src/`; the dev task CLI is `tasks/`, invoked as `./bin/larkspur`.
 
-Public API: `src/index.ts` exports `run`, default `C`, `OperationalError`, and curated types (see README “Public types”).
+Public API: `src/index.ts` exports `run`, default `C`, `OperationalError`, `testCommand`, and curated types (see README “Public types”).
 
 ## Exports
 
@@ -30,7 +30,7 @@ Filter tests with `--file` (Vitest file pattern) or `--name` (test name pattern)
 | Property | `src/**/*.prop.test.ts` | Vitest project `properties`; `./bin/larkspur test property` |
 | Integration | `test/clis/` | Requires **zsh** and **ncurses-term**; spawns real CLI subprocesses |
 
-Use `createTestContext()` from `src/tests.ts` (`explore: false` / `completions: false` to disable built-ins). Use `ensure` and `checkConversion()` from `src/tests.ts` for shared assertion helpers.
+Use `testCommand()` from `src/testing/commands.ts` to test isolated commands and command groups in-process (`stdout`, `stderr`, optional `error`). Built-in `explore` and `completions` are always disabled. Do not run tests that use `testCommand` in parallel with other tests in the same process. For Larkspur's own unit tests, use `createTestContext()` from `src/tests.ts` (`explore: false` / `completions: false` to disable built-ins), along with `ensure` and `checkConversion()` for shared assertion helpers.
 
 After editing a source file, run its matching test file when one exists.
 
