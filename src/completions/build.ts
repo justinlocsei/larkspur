@@ -1,4 +1,4 @@
-import type { CompletionSource } from './provider.ts';
+import type { CompletionSource, ProviderOptions } from './provider.ts';
 import { useProvider } from './providers.ts';
 import type { SupportedShell } from './shells.ts';
 
@@ -17,7 +17,8 @@ export function buildShellCompletions(
  */
 export function buildInstallationInstructions(
   shell: SupportedShell,
-  cli: CompletionSource
+  cli: CompletionSource,
+  options?: ProviderOptions
 ): string {
-  return useProvider(shell, cli).buildInstallationInstructions();
+  return useProvider(shell, cli, options).buildInstallationInstructions();
 }
