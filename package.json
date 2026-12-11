@@ -42,7 +42,7 @@
     "@fast-check/vitest": "^0.6.0",
     "@types/node": "^26.0.0",
     "@vitest/coverage-v8": "^5.0.0",
-    "dprint": "^0.65.0",
+    "dprint": "^0.66.0",
     "fast-check": "^4.9.0",
     "tsdown": "^0.23.0",
     "typescript": "^6.0.3",
@@ -53,6 +53,6 @@
   },
   "allowScripts": {
     "fsevents@2.3.3": true,
-    "dprint@0.65.0": true
+    "dprint@0.66.1": true
   }
 }
