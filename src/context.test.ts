@@ -54,4 +54,12 @@ describe('createContext', () => {
       }
     );
   });
+
+  it('includes an entry file when provided', () => {
+    const context = createContext({ name: 'alfa' }, undefined, {
+      entryFile: '/bin/cli'
+    });
+
+    assert.equal(context.entryFile, '/bin/cli');
+  });
 });

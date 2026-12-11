@@ -7,10 +7,12 @@ import type { Context, Metadata } from './types.ts';
  */
 export function createContext(
   meta: Metadata,
-  config?: UserConfig
+  config?: UserConfig,
+  { entryFile }: { entryFile?: string } = {}
 ): Context {
   return {
     config: resolveConfig(config),
+    ...(entryFile !== undefined ? { entryFile } : {}),
     meta
   };
 }
