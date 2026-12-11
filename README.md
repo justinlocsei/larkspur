@@ -365,9 +365,11 @@ $ larkspur test unit [flags]
 
 ### Shell Completions
 
-Any Larkspur CLI can generate completions for bash and zsh using the top-level `completions` command group, which is present by default.  A user of your CLI would install completions by running `my-cli completions install --shell=<bash|zsh>`.  This command shows shell-specific installation instructions that a user can follow to set up completions for your CLI.
+Any Larkspur CLI can generate completions for bash and zsh using the top-level `completions` command group, which is present by default.  A user of your CLI would install completions by running `my-cli completions install --shell <bash|zsh>`.  This command shows shell-specific installation instructions that a user can follow to set up completions for your CLI.
 
-For completions to work, your CLI must be on the user's `PATH`.  The installation instructions mention this requirement but do not explain how to configure `PATH`; if your users may need guidance, you can provide it in your CLI's documentation.
+For the default completions to work, your CLI must be on the user's `PATH`.  The installation instructions mention this requirement but do not explain how to configure `PATH`; if your users may need guidance, you can provide it in your CLI's documentation.
+
+In cases where your CLI is conditionally available on a user's `PATH`, such as for project-specific CLIs, a user can pass the `--absolute` flag to the `completions install` command.  This will use the absolute path to your CLI in the instructions, enabling completions for every `my-cli` invocation, even if `my-cli` is only available on the `PATH` when in a specific directory managed by `mise` or `direnv`.
 
 Installed completions are refreshed every time a user starts a new terminal session.  While this may result in a slight startup delay for very large CLIs, it allows your users to automatically receive updated completions as you release changes to your CLI.
 
