@@ -1,5 +1,7 @@
 import { visibleCommands } from '../commands/data.ts';
 import type { Command, CommandTree } from '../commands/types.ts';
+import { OperationalError } from '../errors.ts';
+import { quoteIfNeeded } from '../shells.ts';
 import { formatList } from '../text.ts';
 import type { Config, Context, Metadata } from '../types.ts';
 import { sortEntries } from '../utils.ts';
@@ -116,7 +118,26 @@ export abstract class CompletionProvider {
   protected generateCommand(): string {
     const { group } = this.config.completions;
 
-    return `${this.cli.name} ${group} generate --shell ${this.provideShell()}`;
+    return `${
+      quoteIfNeeded(this.invoker())
+    } ${group} generate --shell ${this.provideShell()}`;
+  }
+
+  /**
+   * The executable used to invoke CLI commands
+   */
+  protected invoker(): string {
+    const { entryFile } = this.context;
+
+    if (!this.options.absolute) {
+      return this.cli.name;
+    } else if (!entryFile) {
+      throw new OperationalError(
+        'Cannot use --absolute without a resolvable CLI entry file'
+      );
+    }
+
+    return entryFile;
   }
 
   /**
