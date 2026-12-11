@@ -191,10 +191,10 @@ describe('buildExploreMessage', () => {
     checkExplore(
       withBuiltInCommands({ alfa: C('@alfa', handler) }, context),
       [
-        'test-cli alfa                                   # @alfa',
-        'test-cli completions generate --shell <choice>  # Generate a completion script',
-        'test-cli completions install --shell <choice>   # Show installation instructions',
-        'test-cli explore [flags]                        # Explore the CLI'
+        'test-cli alfa                                          # @alfa',
+        'test-cli completions generate --shell <choice>         # Generate a completion script',
+        'test-cli completions install --shell <choice> [flags]  # Show installation instructions',
+        'test-cli explore [flags]                               # Explore the CLI'
       ],
       { context, format: 'summary', includeBuiltIns: true }
     );
