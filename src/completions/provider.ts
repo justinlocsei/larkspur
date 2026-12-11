@@ -46,22 +46,34 @@ export type CompletionSource = {
   context: Context;
 };
 
+/**
+ * Options for a completion provider
+ */
+export type ProviderOptions = {
+  absolute?: boolean;
+};
+
 export abstract class CompletionProvider {
   protected cli: Metadata;
   protected commands: CommandTree;
   protected config: Config;
   protected context: Context;
+  protected options: ProviderOptions;
 
   /**
    * Create a generator for completions of a CLI's commands
    */
-  constructor(cli: CompletionSource) {
+  constructor(
+    cli: CompletionSource,
+    options: ProviderOptions = {}
+  ) {
     const { commands, context } = cli;
 
     this.context = context;
     this.cli = context.meta;
     this.commands = commands;
     this.config = context.config;
+    this.options = options;
   }
 
   /**
@@ -119,5 +131,8 @@ export abstract class CompletionProvider {
  * A generic completion provider's class
  */
 export type CompletionProviderClass = {
-  new(cli: CompletionSource): CompletionProvider;
+  new(
+    cli: CompletionSource,
+    options?: ProviderOptions
+  ): CompletionProvider;
 };
