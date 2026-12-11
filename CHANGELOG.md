@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] (2026-12-11)
+
+### Features
+
+- Support absolute paths in completions ([#49])
+
+### Fixes
+
+- Fix zsh instructions ([#48])
+
+### Development
+
+- Upgrade dependencies (2026-12-11) ([#50])
+
 ## [1.1.0] (2026-12-03)
 
 ### Features
@@ -103,6 +117,7 @@ All notable changes to this project will be documented in this file.
 
 <!-- Versions -->
 
+[1.2.0]: https://github.com/justinlocsei/larkspur/compare/v1.1.0..v1.2.0
 [1.1.0]: https://github.com/justinlocsei/larkspur/compare/v1.0.0..v1.1.0
 [1.0.0]: https://github.com/justinlocsei/larkspur/compare/v0.2.1..v1.0.0
 [0.2.1]: https://github.com/justinlocsei/larkspur/compare/v0.2.0..v0.2.1
@@ -153,3 +168,6 @@ All notable changes to this project will be documented in this file.
 [#43]: https://github.com/justinlocsei/larkspur/pull/43
 [#45]: https://github.com/justinlocsei/larkspur/pull/45
 [#46]: https://github.com/justinlocsei/larkspur/pull/46
+[#48]: https://github.com/justinlocsei/larkspur/pull/48
+[#49]: https://github.com/justinlocsei/larkspur/pull/49
+[#50]: https://github.com/justinlocsei/larkspur/pull/50
