@@ -29,13 +29,21 @@ export function defineCompletionCommands(): CommandGroup {
     install: C(
       'Show installation instructions',
       {
+        absolute: C.flag(
+          'boolean',
+          'Use the absolute path to the executable'
+        ),
         shell: C.flag('choice', 'A supported shell', {
           choices: SUPPORTED_SHELLS,
           required: true
         })
       },
-      async ({ shell }, { commands, context }) =>
-        buildInstallationInstructions(shell, { commands, context })
+      async ({ absolute, shell }, { commands, context }) =>
+        buildInstallationInstructions(
+          shell,
+          { commands, context },
+          { absolute }
+        )
     ),
 
     provide: C({
