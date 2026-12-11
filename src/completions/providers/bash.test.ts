@@ -45,6 +45,21 @@ Ensure that test-cli is available on your PATH, then add this line to your bash 
 To use these completions, reload your profile or start a new shell.`.trim()
     );
   });
+
+  it('uses an absolute executable path in installation instructions', () => {
+    const entryFile = '/opt/bin/test-cli';
+
+    const instructions = new BashCompletionProvider(
+      {
+        commands: {},
+        context: createTestContext({ entryFile, name: 'test-cli' })
+      },
+      { absolute: true }
+    ).buildInstallationInstructions();
+
+    assert.include(instructions, `${entryFile} completions generate`);
+    assert.notInclude(instructions, 'available on your PATH');
+  });
 });
 
 testProvider(BashCompletionProvider, {
