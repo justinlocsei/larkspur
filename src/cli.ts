@@ -3,7 +3,7 @@ import { createContext } from './context.ts';
 import { extractErrorDetails, OperationalError } from './errors.ts';
 import { runCLI } from './runner.ts';
 import type { UserConfig } from './types/config.ts';
-import type { Metadata } from './types.ts';
+import type { Context, Metadata } from './types.ts';
 
 import path from 'node:path';
 
@@ -77,6 +77,10 @@ export async function run(
     { description, name, version },
     { completions, explore, help }
   );
+
+  if (args[1]) {
+    context.entryFile = path.resolve(args[1]);
+  }
 
   const response = await runCLI({
     args: args.slice(2),
