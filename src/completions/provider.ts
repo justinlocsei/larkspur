@@ -133,7 +133,7 @@ export abstract class CompletionProvider {
       return this.cli.name;
     } else if (!entryFile) {
       throw new OperationalError(
-        'Cannot use --absolute without a resolvable CLI entry file'
+        'An entry file must provided to use an absolute path to the CLI'
       );
     }
 
