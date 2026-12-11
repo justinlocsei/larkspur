@@ -92,7 +92,7 @@ Ensure that ${this.cli.name} is available on your PATH, then add the following t
   autoload -Uz compinit
   compinit
 
-  source <(${generate})>
+  source <(${generate})
 
 Completions will be generated each time you start an interactive shell.
 

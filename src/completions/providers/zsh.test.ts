@@ -45,7 +45,7 @@ Ensure that test-cli is available on your PATH, then add the following to your z
   autoload -Uz compinit
   compinit
 
-  source <(test-cli completions generate --shell zsh)>
+  source <(test-cli completions generate --shell zsh)
 
 Completions will be generated each time you start an interactive shell.
 
