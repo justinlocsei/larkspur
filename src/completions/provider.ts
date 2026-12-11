@@ -1,5 +1,7 @@
 import { visibleCommands } from '../commands/data.ts';
 import type { Command, CommandTree } from '../commands/types.ts';
+import { OperationalError } from '../errors.ts';
+import { quoteIfNeeded } from '../shells.ts';
 import { formatList } from '../text.ts';
 import type { Config, Context, Metadata } from '../types.ts';
 import { sortEntries } from '../utils.ts';
@@ -46,22 +48,34 @@ export type CompletionSource = {
   context: Context;
 };
 
+/**
+ * Options for a completion provider
+ */
+export type ProviderOptions = {
+  absolute?: boolean;
+};
+
 export abstract class CompletionProvider {
   protected cli: Metadata;
   protected commands: CommandTree;
   protected config: Config;
   protected context: Context;
+  protected options: ProviderOptions;
 
   /**
    * Create a generator for completions of a CLI's commands
    */
-  constructor(cli: CompletionSource) {
+  constructor(
+    cli: CompletionSource,
+    options: ProviderOptions = {}
+  ) {
     const { commands, context } = cli;
 
     this.context = context;
     this.cli = context.meta;
     this.commands = commands;
     this.config = context.config;
+    this.options = options;
   }
 
   /**
@@ -104,7 +118,26 @@ export abstract class CompletionProvider {
   protected generateCommand(): string {
     const { group } = this.config.completions;
 
-    return `${this.cli.name} ${group} generate --shell ${this.provideShell()}`;
+    return `${
+      quoteIfNeeded(this.invoker())
+    } ${group} generate --shell ${this.provideShell()}`;
+  }
+
+  /**
+   * The executable used to invoke CLI commands
+   */
+  protected invoker(): string {
+    const { entryFile } = this.context;
+
+    if (!this.options.absolute) {
+      return this.cli.name;
+    } else if (!entryFile) {
+      throw new OperationalError(
+        'An entry file must provided to use an absolute path to the CLI'
+      );
+    }
+
+    return entryFile;
   }
 
   /**
@@ -119,5 +152,8 @@ export abstract class CompletionProvider {
  * A generic completion provider's class
  */
 export type CompletionProviderClass = {
-  new(cli: CompletionSource): CompletionProvider;
+  new(
+    cli: CompletionSource,
+    options?: ProviderOptions
+  ): CompletionProvider;
 };

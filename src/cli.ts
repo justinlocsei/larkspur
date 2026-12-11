@@ -75,7 +75,8 @@ export async function run(
 
   const context = createContext(
     { description, name, version },
-    { completions, explore, help }
+    { completions, explore, help },
+    { entryFile: args[1] && path.resolve(args[1]) }
   );
 
   const response = await runCLI({

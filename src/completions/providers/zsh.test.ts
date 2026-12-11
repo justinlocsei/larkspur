@@ -60,6 +60,21 @@ Then add this line before loading compinit:
   fpath=(~/.zsh/completions $fpath)`.trim()
     );
   });
+
+  it('can use an absolute executable path in installation instructions', () => {
+    const entryFile = '/opt/bin/test-cli';
+
+    const instructions = new ZshCompletionProvider(
+      {
+        commands: {},
+        context: createTestContext({ entryFile, name: 'test-cli' })
+      },
+      { absolute: true }
+    ).buildInstallationInstructions();
+
+    assert.include(instructions, `${entryFile} completions generate`);
+    assert.notInclude(instructions, 'available on your PATH');
+  });
 });
 
 testProvider(ZshCompletionProvider, {

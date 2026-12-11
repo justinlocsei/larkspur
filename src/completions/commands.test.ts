@@ -3,6 +3,7 @@ import { assert, describe, it } from 'vitest';
 import type { ParsingResult } from '../commands/parsing.ts';
 import { parseCommand } from '../commands/parsing.ts';
 import type { EntryPoint } from '../commands/types.ts';
+import { OperationalError } from '../errors.ts';
 import C from '../factory.ts';
 import { createTestContext, description, ensure, handler } from '../tests.ts';
 import {
@@ -61,6 +62,40 @@ describe('defineCompletionCommands', () => {
 
       assert(run.type === 'success', 'command failed');
       assert.include(run.output, '--shell bash');
+    });
+
+    it('supports absolute executable paths in installation instructions', async () => {
+      const parsed = runCompletionCommand([
+        'install',
+        '--absolute',
+        '--shell',
+        'bash'
+      ]);
+
+      assert(parsed.type === 'command', 'command not parsed');
+
+      const run = await parsed.run(
+        createTestContext({ entryFile: '/bin/test-cli' })
+      );
+
+      assert(run.type === 'success', 'command failed');
+      assert.isDefined(run.output);
+      assert.match(run.output, /\/[^ \t]+ completions generate --shell bash/);
+    });
+
+    it('rejects --absolute without an entry file', async () => {
+      const parsed = runCompletionCommand([
+        'install',
+        '--absolute',
+        '--shell',
+        'bash'
+      ]);
+
+      assert(parsed.type === 'command', 'command not parsed');
+      const run = await parsed.run(createTestContext());
+
+      assert(run.type === 'failure', 'command succeeded');
+      assert.instanceOf(run.error, OperationalError);
     });
 
     it('requires a shell', () => {

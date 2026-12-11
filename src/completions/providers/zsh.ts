@@ -14,6 +14,7 @@ import type {
   CompletionScript,
   CompletionSource,
   FunctionType,
+  ProviderOptions,
   ScriptLines,
   SupportedShell
 } from '../provider.ts';
@@ -48,8 +49,8 @@ export class ZshCompletionProvider extends CompletionProvider {
         : [`_${cliName}`, type, ...levels].join('__');
   }
 
-  constructor(cli: CompletionSource) {
-    super(cli);
+  constructor(cli: CompletionSource, options?: ProviderOptions) {
+    super(cli, options);
     this.fns = ZshCompletionProvider.createNameGenerator(this.cli.name);
   }
 
@@ -85,9 +86,14 @@ export class ZshCompletionProvider extends CompletionProvider {
   buildInstallationInstructions(): string {
     const generate = this.generateCommand();
     const fpath = `~/.zsh/completions`;
+    const profile = this.listProfiles();
+
+    const preamble = this.options.absolute
+      ? `Add the following to your zsh profile (${profile}):`
+      : `Ensure that ${this.cli.name} is available on your PATH, then add the following to your zsh profile (${profile}):`;
 
     return `
-Ensure that ${this.cli.name} is available on your PATH, then add the following to your zsh profile (${this.listProfiles()}):
+${preamble}
 
   autoload -Uz compinit
   compinit

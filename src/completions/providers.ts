@@ -1,7 +1,8 @@
 import type {
   CompletionProvider,
   CompletionProviderClass,
-  CompletionSource
+  CompletionSource,
+  ProviderOptions
 } from './provider.ts';
 import { BashCompletionProvider } from './providers/bash.ts';
 import { ZshCompletionProvider } from './providers/zsh.ts';
@@ -17,7 +18,8 @@ const PROVIDERS: Record<SupportedShell, CompletionProviderClass> = {
  */
 export function useProvider(
   shell: SupportedShell,
-  cli: CompletionSource
+  cli: CompletionSource,
+  options?: ProviderOptions
 ): CompletionProvider {
-  return new PROVIDERS[shell](cli);
+  return new PROVIDERS[shell](cli, options);
 }

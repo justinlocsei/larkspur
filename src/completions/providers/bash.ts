@@ -21,6 +21,7 @@ import type {
   CompletionSource,
   Flags,
   FunctionType,
+  ProviderOptions,
   ScriptLines,
   SupportedShell
 } from '../provider.ts';
@@ -75,8 +76,8 @@ export class BashCompletionProvider extends CompletionProvider {
       ['', sanitize(cliName), type, ...levels.map(sanitize)].join('__');
   }
 
-  constructor(cli: CompletionSource) {
-    super(cli);
+  constructor(cli: CompletionSource, options?: ProviderOptions) {
+    super(cli, options);
     this.fns = BashCompletionProvider.createNameGenerator(this.cli.name);
   }
 
@@ -101,8 +102,14 @@ export class BashCompletionProvider extends CompletionProvider {
    * Recommend an eval-based installation
    */
   buildInstallationInstructions(): string {
+    const profile = this.listProfiles();
+
+    const preamble = this.options.absolute
+      ? `Add this line to your bash profile (${profile}):`
+      : `Ensure that ${this.cli.name} is available on your PATH, then add this line to your bash profile (${profile}):`;
+
     return `
-Ensure that ${this.cli.name} is available on your PATH, then add this line to your bash profile (${this.listProfiles()}):
+${preamble}
 
   eval "$(${this.generateCommand()})"
 

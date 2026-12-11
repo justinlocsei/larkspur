@@ -31,6 +31,7 @@ export type Metadata = {
  */
 export type Context = {
   config: Config;
+  entryFile?: string;
   meta: Metadata;
 };
 

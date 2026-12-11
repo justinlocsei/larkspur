@@ -1,4 +1,5 @@
 import type { LogLevel } from './cli.ts';
+import type { CreateContextOptions } from './context.ts';
 import { createContext } from './context.ts';
 import type { UserConfig } from './types/config.ts';
 import type { Context, Metadata } from './types.ts';
@@ -82,7 +83,8 @@ type BuiltInShortHands<T extends keyof UserConfig> =
  */
 export type TestContextOptions =
   & Partial<Metadata>
-  & BuiltInShortHands<'completions' | 'explore'>;
+  & BuiltInShortHands<'completions' | 'explore'>
+  & CreateContextOptions;
 
 /**
  * Create a test context
@@ -93,7 +95,8 @@ export function createTestContext({
   explore,
   help,
   name = 'testing',
-  version
+  version,
+  ...contextOptions
 }: TestContextOptions = {}): Context {
   const config: UserConfig = { help };
 
@@ -105,7 +108,11 @@ export function createTestContext({
     config.explore = explore || { enabled: false };
   }
 
-  return createContext({ description, name, version }, config);
+  return createContext(
+    { description, name, version },
+    config,
+    contextOptions
+  );
 }
 
 /**
